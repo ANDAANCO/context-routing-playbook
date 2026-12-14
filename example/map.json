@@ -1,0 +1,130 @@
+{
+  "byte_limit": 4096,
+  "modules": [
+    {
+      "id": "alerts",
+      "area": "alerts",
+      "terms": [
+        "旧提醒",
+        "提醒",
+        "重复发送",
+        "到期日"
+      ],
+      "card": "alerts/card.md",
+      "uses": [
+        {
+          "provider": "loans",
+          "kind": "读取到期日与修订号",
+          "basis": "alerts/card.md"
+        }
+      ]
+    },
+    {
+      "id": "loans",
+      "area": "loans",
+      "terms": [
+        "续借",
+        "台账",
+        "到期日"
+      ],
+      "card": "loans/card.md",
+      "uses": []
+    },
+    {
+      "id": "calendar",
+      "area": "calendar",
+      "terms": [
+        "日历",
+        "到期日"
+      ],
+      "card": "calendar/card.md",
+      "uses": [
+        {
+          "provider": "loans",
+          "kind": "读取生效日期",
+          "basis": "calendar/card.md"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "task": "续借成功后，旧提醒仍然发出",
+      "status": "matched",
+      "ids": [
+        "alerts",
+        "loans"
+      ],
+      "read": [
+        "alerts/card.md",
+        "loans/card.md"
+      ]
+    },
+    {
+      "task": "查到期日",
+      "status": "ambiguous",
+      "ids": [
+        "alerts",
+        "loans",
+        "calendar"
+      ],
+      "read": []
+    },
+    {
+      "task": "日历上的到期日",
+      "status": "matched",
+      "ids": [
+        "calendar"
+      ],
+      "read": [
+        "calendar/card.md"
+      ]
+    },
+    {
+      "task": "调整照明",
+      "status": "missing",
+      "ids": [],
+      "read": []
+    },
+    {
+      "path": "loans/card.md",
+      "status": "matched",
+      "ids": [
+        "loans"
+      ],
+      "read": [
+        "loans/card.md"
+      ]
+    },
+    {
+      "path": "loans-old/card.md",
+      "status": "missing",
+      "ids": [],
+      "read": []
+    },
+    {
+      "task": "重复发送",
+      "expand": true,
+      "status": "matched",
+      "ids": [
+        "alerts"
+      ],
+      "read": [
+        "alerts/card.md",
+        "loans/card.md"
+      ]
+    },
+    {
+      "impact": "loans",
+      "status": "impact",
+      "ids": [
+        "alerts",
+        "calendar"
+      ],
+      "read": [
+        "alerts/card.md",
+        "calendar/card.md"
+      ]
+    }
+  ]
+}
